@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="/logo_gbu.ico" />
+  <title>GBU Placement Portal - Gautam Buddha University Recruitment</title>
+  <meta name="description" content="Official Placement Cell portal for Gautam Buddha University. Connect students with leading companies for internships and placements." />
+  <meta name="author" content="Gautam Buddha University" />
+
+  <meta property="og:title" content="GBU Career Portal - Gautam Buddha University" />
+  <meta property="og:description" content="Official GBU Placement Portal connecting students with top companies for placements and internships." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="" />
+    <meta name="twitter:image" content="" />
+  </head>
+
+  <body>
+    <!-- Loading placeholder so a completely white screen becomes a visible message if the bundle fails to load -->
+    <div id="root">
+      <div id="__loading" style="font-family:system-ui,Arial,sans-serif;padding:24px;text-align:center;">
+        Loading application 
+      </div>
+    </div>
+    <script>
+      // Inline early error handler: runs even if the module bundle fails to load/parse.
+      (function () {
+        function showError(msg) {
+          try {
+            var root = document.getElementById('root');
+            if (!root) return;
+            root.innerHTML = '<div style="padding:24px;font-family:system-ui,Arial,sans-serif;color:#b91c1c;">'
+              + '<h2>Application failed to load</h2>'
+              + '<pre style="white-space:pre-wrap;font-size:13px;">' + msg + '</pre>'
+              + '<p>Open the browser console for more details.</p>'
+              + '</div>';
+          } catch (e) {
+            // ignore
+          }
+        }
+
+        window.addEventListener('error', function (ev) {
+          var message = (ev && ev.error && ev.error.message) || ev.message || String(ev);
+          showError(message);
+        });
+
+        window.addEventListener('unhandledrejection', function (ev) {
+          try {
+            var reason = ev && ev.reason && (ev.reason.message || JSON.stringify(ev.reason)) || String(ev);
+            showError('Unhandled promise rejection: ' + reason);
+          } catch (e) {}
+        });
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
